@@ -3,334 +3,387 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surat Resmi - Dolor Ipsum</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts untuk font modern -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk ikon -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Custom CSS untuk desain modern, responsif, dan centered -->
+    <title>ATS - CV Fresh Graduate Tanpa Foto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
     <style>
-        body {
-            background: linear-gradient(180deg, #1a5f3a 0%, #2c3e50 100%);
-            font-family: 'Inter', sans-serif;
-            color: #2c3e50;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1200px;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        .a4-paper {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.15);
             margin: 30px auto;
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            width: 100%;
-            text-align: center;
-        }
-        .container:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-        .header {
-            margin: 0 auto 40px auto;
-            padding: 20px;
-            background: url('https://via.placeholder.com/1200x200?text=Header+Background') center/cover no-repeat;
-            border-radius: 15px;
+            padding: 15mm 16mm;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11pt;
+            line-height: 1.72;
+            color: #1f2937;
             position: relative;
-            overflow: hidden;
-            max-width: 100%;
-        }
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(26, 95, 58, 0.7);
-            z-index: 1;
-        }
-        .header img {
-            max-width: 160px;
-            width: 100%;
-            margin: 0 auto 15px;
-            display: block;
-            position: relative;
-            z-index: 2;
-            transition: transform 0.3s ease;
-        }
-        .header img:hover {
-            transform: scale(1.1);
-        }
-        .header h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 2;
-        }
-        .header p {
-            font-size: 1.2rem;
-            color: #e0e0e0;
-            position: relative;
-            z-index: 2;
-        }
-        .alert {
-            margin: 0 auto 20px auto;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 500;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: slideIn 0.5s ease forwards;
-            max-width: 90%;
-        }
-        .alert:nth-child(1) { animation-delay: 0.1s; }
-        .alert:nth-child(2) { animation-delay: 0.3s; }
-        .alert:nth-child(3) { animation-delay: 0.5s; }
-        @keyframes slideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .img-container {
-            margin: 30px auto;
-            border: 3px solid #1a5f3a;
-            border-radius: 15px;
-            overflow: hidden;
-            background-color: #f9f9f9;
-            padding: 0;
-            width: 100%;
-            max-width: 100%;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        .img-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.3s ease;
-            cursor: zoom-in;
-        }
-        .img-container img:hover {
-            transform: scale(1.03);
-        }
-        .zoom-controls {
-            margin: 15px auto;
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .zoom-controls button {
-            background: linear-gradient(45deg, #1a5f3a, #2c7d4b);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.3s ease, background 0.3s ease;
-            font-size: 0.9rem;
-        }
-        .zoom-controls button:hover {
-            background: linear-gradient(45deg, #14522f, #226b3d);
-            transform: scale(1.05);
-        }
-        .btn-download {
-            display: block;
-            margin: 20px auto;
-            background: linear-gradient(45deg, #1a5f3a, #2c7d4b);
-            color: #fff;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            text-align: center;
-            width: fit-content;
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
-        .btn-download:hover {
-            background: linear-gradient(45deg, #14522f, #226b3d);
-            transform: scale(1.05);
-            color: #fff;
-        }
-        footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px solid #1a5f3a;
-            color: #ffffff;
-            text-align: center;
-        }
-        footer p {
-            margin: 5px auto;
-            font-size: 0.95rem;
-            max-width: 90%;
+            box-sizing: border-box;
         }
 
-        /* Media Queries untuk Responsivitas */
-        @media (max-width: 992px) {
-            .container {
-                margin: 20px;
-                padding: 20px;
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; margin: 0; padding: 0; }
+            .preview-wrapper {
+                display: block !important;
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
             }
-            .header h1 {
-                font-size: 2.2rem;
+            .a4-paper {
+                width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 auto !important;
+                padding: 15mm 16mm !important;
+                box-shadow: none !important;
+                page-break-after: always;
             }
-            .header p {
-                font-size: 1rem;
-            }
-            .header img {
-                max-width: 130px;
-            }
-            .img-container {
-                border-width: 2px;
-            }
-            .zoom-controls button {
-                padding: 8px 15px;
-                font-size: 0.85rem;
-            }
-            .alert {
-                max-width: 95%;
-            }
+            .section-title { page-break-inside: avoid; }
         }
-        @media (max-width: 576px) {
-            .container {
-                margin: 15px;
-                padding: 15px;
-            }
-            .header {
-                padding: 15px;
-            }
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            .header p {
-                font-size: 0.9rem;
-            }
-            .header img {
-                max-width: 100px;
-            }
-            .alert {
-                font-size: 0.85rem;
-                padding: 10px;
-                max-width: 100%;
-            }
-            .img-container {
-                border-width: 2px;
-            }
-            .zoom-controls {
-                gap: 5px;
-            }
-            .zoom-controls button {
-                padding: 6px 12px;
-                font-size: 0.8rem;
-            }
-            .btn-download {
-                padding: 8px 20px;
-                font-size: 0.85rem;
-            }
-            footer p {
-                font-size: 0.8rem;
-            }
-        }
-        @media (max-width: 400px) {
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            .header p {
-                font-size: 0.8rem;
-            }
-            .header img {
-                max-width: 80px;
-            }
-            .zoom-controls button {
-                padding: 5px 10px;
-                font-size: 0.75rem;
-            }
-            .alert {
-                font-size: 0.8rem;
-            }
+
+        @page { size: A4 portrait; margin: 0; }
+
+        .section-title {
+            font-size: 13.5pt;
+            font-weight: 700;
+            color: #1e2937;
+            margin-bottom: 9px;
+            padding-bottom: 6px;
+            border-bottom: 2.5px solid #1e2937;
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <!-- Header dengan Efek Parallax -->
-        <div class="header">
-            <img src="https://via.placeholder.com/160x160?text=Logo+Dolor+Ipsum" alt="Logo Dolor Ipsum">
-            <h1>Surat Resmi</h1>
-            <p>Dolor Ipsum</p>
-        </div>
+<body class="bg-slate-50 font-sans">
 
-        <!-- Alert Penting dengan Animasi -->
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-            <i class="fas fa-exclamation-triangle me-2"></i>
-            <strong>Peringatan!</strong> Mohon baca surat ini dengan teliti untuk memahami informasi penting yang disampaikan.
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        <div class="alert alert-info alert-dismissible fade show" role="alert">
-            <i class="fas fa-info-circle me-2"></i>
-            <strong>Informasi!</strong> Surat ini merupakan dokumen resmi dari Dolor Ipsum. Hubungi pihak terkait untuk klarifikasi jika diperlukan.
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="fas fa-exclamation-circle me-2"></i>
-            <strong>Penting!</strong> Simpan salinan surat ini untuk dokumentasi dan referensi Anda.
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-
-        <!-- Gambar Surat -->
-        <div class="img-container">
-            <img id="surat-img" src="data:image/png;base64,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" alt="Surat Resmi">
-            <div class="zoom-controls">
-                <button onclick="zoomIn()"><i class="fas fa-search-plus"></i> Perbesar</button>
-                <button onclick="zoomOut()"><i class="fas fa-search-minus"></i> Perkecil</button>
-                <button onclick="resetZoom()"><i class="fas fa-redo"></i> Reset</button>
+    <!-- NAVBAR -->
+    <nav class="bg-slate-950 text-white sticky top-0 z-50 no-print shadow-md">
+        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <i class="fa-solid fa-file-lines text-3xl text-emerald-400"></i>
+                <div>
+                    <h1 class="text-2xl font-semibold tracking-tight">ATS SYSTEM</h1>
+                    <p class="text-xs text-slate-400 -mt-0.5">V.5.7 - Fresh Graduate Tanpa Foto</p>
+                </div>
             </div>
-            <a href="https://via.placeholder.com/1200x1800?text=Surat+Resmi+Dolor+Ipsum" download class="btn-download">Unduh Surat</a>
+            
+            <div class="flex items-center gap-x-3 text-sm">
+                <button onclick="autoSaveDraft()" class="flex items-center gap-x-2 px-5 h-10 bg-white/10 hover:bg-white/20 rounded-2xl font-medium">
+                    <i class="fa-solid fa-floppy-disk"></i> <span class="hidden md:inline">Simpan Draft</span>
+                </button>
+                <button onclick="saveAsImage()" class="flex items-center gap-x-2 px-5 h-10 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl font-medium">
+                    <i class="fa-solid fa-image"></i> <span class="hidden sm:inline">PNG</span>
+                </button>
+                <button onclick="generatePDF()" class="flex items-center gap-x-2 px-6 h-10 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-medium">
+                    <i class="fa-solid fa-file-pdf"></i> <span>PDF ATS</span>
+                </button>
+                <button onclick="printLetter()" class="flex items-center gap-x-2 px-6 h-10 bg-white text-slate-950 hover:bg-slate-100 rounded-2xl font-medium">
+                    <i class="fa-solid fa-print"></i> <span>Cetak</span>
+                </button>
+                <button onclick="clearForm()" class="flex items-center justify-center w-10 h-10 text-red-400 hover:text-red-500 rounded-2xl">
+                    <i class="fa-solid fa-trash text-xl"></i>
+                </button>
+            </div>
         </div>
+    </nav>
 
-        <!-- Footer -->
-        <footer>
-            <p><strong>Dolor Ipsum</strong></p>
-            <p>Jl. Contoh No. 123, Kota Ipsum, Indonesia | Telp: (123) 456-7890 | Email: info@doloripsum.com</p>
-            <p>&copy; 2025 Dolor Ipsum. All Rights Reserved.</p>
-        </footer>
+    <div class="max-w-screen-2xl mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- FORM INPUT -->
+            <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl p-8 no-print overflow-auto max-h-screen">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold text-slate-800">CV ATS Fresh Graduate v5.7</h2>
+                    <p class="text-emerald-600 text-sm mt-1">Versi Tanpa Foto • Khusus Fresh Graduate</p>
+                </div>
+                
+                <div class="space-y-10">
+                    <!-- Data Diri -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-4">Data Diri</h3>
+                        <input id="nama" type="text" value="Muhammad Hafis" placeholder="Nama Lengkap" 
+                               class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none mb-4" oninput="updatePreview()">
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <input id="telepon" type="tel" value="0856-1234-5678" placeholder="No. Telepon" 
+                                   class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                            <input id="email" type="email" value="hafis@example.com" placeholder="Email" 
+                                   class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                        </div>
+                        <input id="alamat" type="text" value="Paninggaran, Pekalongan, Jawa Tengah" placeholder="Domisili / Alamat" 
+                               class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none mt-4" oninput="updatePreview()">
+                        <input id="linkedin" type="text" value="linkedin.com/in/hafis" placeholder="LinkedIn / GitHub" 
+                               class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none mt-3" oninput="updatePreview()">
+                    </div>
+
+                    <!-- Ringkasan Profesional -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-4">Ringkasan Profesional</h3>
+                        <textarea id="ringkasan" rows="4" class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" 
+                                  oninput="updatePreview()">Fresh Graduate Teknik Jaringan Komputer dan Telekomunikasi yang kompeten di bidang IT Support, administrasi jaringan, dan troubleshooting.</textarea>
+                    </div>
+
+                    <!-- Pengalaman Magang -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-3">Pengalaman Magang</h3>
+                        <div id="magang-container" class="space-y-4"></div>
+                        <button onclick="tambahMagang()" class="mt-3 flex items-center gap-2 text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                            <i class="fa-solid fa-plus"></i> Tambah Pengalaman Magang
+                        </button>
+                    </div>
+
+                    <!-- Pengalaman Organisasi -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-3">Pengalaman Organisasi</h3>
+                        <div id="organisasi-container" class="space-y-4"></div>
+                        <button onclick="tambahOrganisasi()" class="mt-3 flex items-center gap-2 text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                            <i class="fa-solid fa-plus"></i> Tambah Pengalaman Organisasi
+                        </button>
+                    </div>
+
+                    <!-- Pendidikan -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-3">Pendidikan</h3>
+                        <div id="pendidikan-container" class="space-y-4"></div>
+                        <button onclick="tambahPendidikan()" class="mt-3 flex items-center gap-2 text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                            <i class="fa-solid fa-plus"></i> Tambah Pendidikan
+                        </button>
+                    </div>
+
+                    <!-- Keterampilan -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-4">Keterampilan</h3>
+                        <textarea id="keterampilan" rows="6" class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" 
+                                  oninput="updatePreview()">• Microsoft Office (Word, Excel, PowerPoint)
+• Administrasi dan Konfigurasi Jaringan Komputer
+• HTML, CSS, Tailwind CSS, JavaScript Dasar
+• Troubleshooting Hardware & Software
+• Instalasi Perangkat Jaringan
+• Bahasa Inggris (Pasif-Aktif)</textarea>
+                    </div>
+
+                    <!-- Sertifikasi & Proyek (Opsional) -->
+                    <div>
+                        <h3 class="uppercase text-xs tracking-widest font-medium text-slate-500 mb-4">Sertifikasi & Proyek <span class="text-emerald-500 text-xs font-normal">(Opsional)</span></h3>
+                        <textarea id="sertifikasi" rows="4" class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" 
+                                  oninput="updatePreview()" placeholder="Isi jika ada (sertifikat, proyek pribadi, dll). Kosongkan jika tidak ada."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREVIEW -->
+            <div class="lg:col-span-7">
+                <div class="preview-header flex justify-between items-center mb-4 px-2 no-print">
+                    <h3 class="font-semibold text-slate-700 flex items-center gap-x-2">
+                        <i class="fa-solid fa-eye"></i> Pratinjau CV ATS Fresh Graduate (Tanpa Foto)
+                    </h3>
+                    <span class="text-xs bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-3xl">FORMAT A4</span>
+                </div>
+                
+                <div class="preview-wrapper bg-white p-6 rounded-3xl shadow-inner overflow-x-auto">
+                    <div id="cv" class="a4-paper mx-auto">
+                        <div id="cv-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- JavaScript untuk Zoom -->
     <script>
-        let scale = 1;
-        const img = document.getElementById('surat-img');
+        let cvData = {
+            nama: "Muhammad Hafis",
+            telepon: "0856-1234-5678",
+            email: "hafis@example.com",
+            alamat: "Paninggaran, Pekalongan, Jawa Tengah",
+            linkedin: "linkedin.com/in/hafis",
+            ringkasan: "",
+            keterampilan: "",
+            sertifikasi: ""
+        };
 
-        function zoomIn() {
-            scale += 0.1;
-            img.style.transform = `scale(${scale})`;
+        function tambahMagang() {
+            const container = document.getElementById('magang-container');
+            const index = container.children.length;
+            const div = document.createElement('div');
+            div.className = "border border-slate-100 p-5 rounded-2xl space-y-3";
+            div.innerHTML = `
+                <input type="text" id="mag-posisi-${index}" placeholder="Posisi Magang" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <input type="text" id="mag-perusahaan-${index}" placeholder="Nama Perusahaan / Instansi" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <input type="text" id="mag-periode-${index}" placeholder="Periode Magang" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <textarea id="mag-deskripsi-${index}" rows="3" placeholder="Deskripsi tugas & pencapaian selama magang" 
+                          class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()"></textarea>
+            `;
+            container.appendChild(div);
+            updatePreview();
         }
 
-        function zoomOut() {
-            if (scale > 0.5) {
-                scale -= 0.1;
-                img.style.transform = `scale(${scale})`;
+        function tambahOrganisasi() {
+            const container = document.getElementById('organisasi-container');
+            const index = container.children.length;
+            const div = document.createElement('div');
+            div.className = "border border-slate-100 p-5 rounded-2xl space-y-3";
+            div.innerHTML = `
+                <input type="text" id="org-posisi-${index}" placeholder="Posisi / Jabatan" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <input type="text" id="org-organisasi-${index}" placeholder="Nama Organisasi" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <input type="text" id="org-periode-${index}" placeholder="Periode" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <textarea id="org-deskripsi-${index}" rows="3" placeholder="Deskripsi tugas & pencapaian di organisasi" 
+                          class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()"></textarea>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function tambahPendidikan() {
+            const container = document.getElementById('pendidikan-container');
+            const index = container.children.length;
+            const div = document.createElement('div');
+            div.className = "border border-slate-100 p-5 rounded-2xl space-y-3";
+            div.innerHTML = `
+                <input type="text" id="pend-nama-${index}" placeholder="Nama Sekolah / Universitas & Jurusan" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+                <input type="text" id="pend-tahun-${index}" placeholder="Tahun (contoh: 2023 - 2026)" 
+                       class="w-full px-5 py-4 border border-slate-200 rounded-3xl focus:border-emerald-500 outline-none" oninput="updatePreview()">
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function updatePreview() {
+            cvData.nama = document.getElementById('nama').value || "Nama Lengkap";
+            cvData.telepon = document.getElementById('telepon').value;
+            cvData.email = document.getElementById('email').value;
+            cvData.alamat = document.getElementById('alamat').value;
+            cvData.linkedin = document.getElementById('linkedin').value;
+            cvData.ringkasan = document.getElementById('ringkasan').value;
+            cvData.keterampilan = document.getElementById('keterampilan').value;
+            cvData.sertifikasi = document.getElementById('sertifikasi').value;
+
+            // Pengalaman Magang
+            let magangHTML = '';
+            const magangContainer = document.getElementById('magang-container');
+            Array.from(magangContainer.children).forEach((child, i) => {
+                const posisi = child.querySelector(`#mag-posisi-${i}`)?.value.trim() || '';
+                const perusahaan = child.querySelector(`#mag-perusahaan-${i}`)?.value.trim() || '';
+                const periode = child.querySelector(`#mag-periode-${i}`)?.value.trim() || '';
+                const deskripsi = child.querySelector(`#mag-deskripsi-${i}`)?.value.trim() || '';
+                if (posisi || perusahaan) {
+                    magangHTML += `<div class="mb-6"><p class="font-semibold">${posisi} ${perusahaan ? `— ${perusahaan}` : ''}</p><p class="text-slate-600 text-sm">${periode}</p><div class="text-slate-700 whitespace-pre-line leading-relaxed mt-2">${deskripsi.replace(/\n/g, '<br>')}</div></div>`;
+                }
+            });
+
+            // Pengalaman Organisasi
+            let organisasiHTML = '';
+            const organisasiContainer = document.getElementById('organisasi-container');
+            Array.from(organisasiContainer.children).forEach((child, i) => {
+                const posisi = child.querySelector(`#org-posisi-${i}`)?.value.trim() || '';
+                const organisasi = child.querySelector(`#org-organisasi-${i}`)?.value.trim() || '';
+                const periode = child.querySelector(`#org-periode-${i}`)?.value.trim() || '';
+                const deskripsi = child.querySelector(`#org-deskripsi-${i}`)?.value.trim() || '';
+                if (posisi || organisasi) {
+                    organisasiHTML += `<div class="mb-6"><p class="font-semibold">${posisi} ${organisasi ? `— ${organisasi}` : ''}</p><p class="text-slate-600 text-sm">${periode}</p><div class="text-slate-700 whitespace-pre-line leading-relaxed mt-2">${deskripsi.replace(/\n/g, '<br>')}</div></div>`;
+                }
+            });
+
+            // Pendidikan
+            let pendHTML = '';
+            const pendContainer = document.getElementById('pendidikan-container');
+            Array.from(pendContainer.children).forEach((child, i) => {
+                const nama = child.querySelector(`#pend-nama-${i}`)?.value.trim() || '';
+                const tahun = child.querySelector(`#pend-tahun-${i}`)?.value.trim() || '';
+                if (nama) pendHTML += `<div class="mb-5"><p class="font-semibold">${nama}</p><p class="text-slate-600">${tahun}</p></div>`;
+            });
+
+            const contentHTML = `
+                <div>
+                    <h1 class="text-[28pt] font-bold tracking-tight text-slate-900">${cvData.nama}</h1>
+                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[10.6pt] text-slate-600">
+                        <span>${cvData.telepon}</span>
+                        <span>${cvData.email}</span>
+                        <span>${cvData.alamat}</span>
+                        ${cvData.linkedin ? `<span class="break-all">${cvData.linkedin}</span>` : ''}
+                    </div>
+                </div>
+
+                ${cvData.ringkasan ? `<div class="mt-10"><h2 class="section-title">RINGKASAN PROFESIONAL</h2><p class="text-slate-700 leading-relaxed">${cvData.ringkasan}</p></div>` : ''}
+
+                ${magangHTML ? `<div class="mt-10"><h2 class="section-title">PENGALAMAN MAGANG</h2>${magangHTML}</div>` : ''}
+
+                ${organisasiHTML ? `<div class="mt-10"><h2 class="section-title">PENGALAMAN ORGANISASI</h2>${organisasiHTML}</div>` : ''}
+
+                <div class="mt-10"><h2 class="section-title">PENDIDIKAN</h2><div class="mt-4">${pendHTML || '<p class="text-slate-500 italic">Tambahkan pendidikan Anda</p>'}</div></div>
+
+                <div class="mt-10"><h2 class="section-title">KETERAMPILAN</h2><div class="text-slate-700 whitespace-pre-line leading-relaxed mt-4">${cvData.keterampilan.replace(/\n/g, '<br>')}</div></div>
+
+                ${cvData.sertifikasi ? `<div class="mt-10"><h2 class="section-title">SERTIFIKASI & PROYEK</h2><div class="text-slate-700 whitespace-pre-line leading-relaxed mt-4">${cvData.sertifikasi.replace(/\n/g, '<br>')}</div></div>` : ''}
+            `;
+
+            document.getElementById('cv-content').innerHTML = contentHTML;
+        }
+
+        function printLetter() {
+            updatePreview();
+            window.print();
+        }
+
+        function generatePDF() {
+            if (confirm('Simpan sebagai PDF?\n\nTips:\n• Margins = None\n• Centang Background graphics')) {
+                printLetter();
             }
         }
 
-        function resetZoom() {
-            scale = 1;
-            img.style.transform = `scale(${scale})`;
+        function saveAsImage() {
+            const cv = document.getElementById('cv');
+            html2canvas(cv, { scale: 3, backgroundColor: '#ffffff' }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `CV_ATS_FreshGraduate_${cvData.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
         }
+
+        function autoSaveDraft() {
+            localStorage.setItem('dunnakCVDraft_v57_freshgraduate', JSON.stringify(cvData));
+            alert('Draft CV Fresh Graduate berhasil disimpan!');
+        }
+
+        function clearForm() {
+            if (confirm('Reset semua data CV?')) location.reload();
+        }
+
+        // Inisialisasi dengan contoh data Fresh Graduate
+        window.onload = () => {
+            // Pendidikan
+            tambahPendidikan();
+            document.getElementById('pend-nama-0').value = "SMK Nurul Ummah Paninggaran - Teknik Jaringan Komputer dan Telekomunikasi";
+            document.getElementById('pend-tahun-0').value = "2023 - 2026";
+
+            // Pengalaman Magang (contoh)
+            tambahMagang();
+            document.getElementById('mag-posisi-0').value = "Magang IT Support";
+            document.getElementById('mag-perusahaan-0').value = "PT. ABC";
+            document.getElementById('mag-periode-0').value = "Januari – Maret 2025";
+            document.getElementById('mag-deskripsi-0').value = "• Maintenance dan troubleshooting jaringan\n• Instalasi perangkat jaringan\n• Membuat website sekolah";
+
+            // Pengalaman Organisasi (contoh)
+            tambahOrganisasi();
+            document.getElementById('org-posisi-0').value = "Ketua Program Kerja IT";
+            document.getElementById('org-organisasi-0').value = "OSIS SMK Nurul Ummah";
+            document.getElementById('org-periode-0').value = "2024 - 2025";
+            document.getElementById('org-deskripsi-0').value = "• Mengkoordinasikan kegiatan organisasi siswa\n• Mengelola proyek website organisasi\n• Mewakili organisasi dalam acara eksternal";
+
+            updatePreview();
+        };
     </script>
 </body>
 </html>
